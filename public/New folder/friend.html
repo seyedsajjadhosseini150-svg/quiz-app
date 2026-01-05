@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>Black Light - Electro Background</title>
+<style>
+body,html{
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+  color:white;
+}
+
+#particles-js{
+  position:absolute;
+  width:100%;
+  height:100%;
+}
+
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(10,10,30,0.85);
+  padding:40px;
+  width:440px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(124,58,237,0.6);
+  max-height:80vh;
+  display:flex;
+  flex-direction:column;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+}
+
+button{
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  border:none;
+  color:white;
+  padding:12px 24px;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:14px;
+  transition:.3s;
+  box-shadow:0 0 20px rgba(124,58,237,.6);
+  margin-top:10px;
+}
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 35px rgba(124,58,237,1);
+}
+
+.server-list{
+  overflow-y:auto;
+  max-height:400px;
+  margin-bottom:10px;
+  padding-right:5px;
+}
+
+.server{
+  background:rgba(255,255,255,.05);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.server span{font-size:14px;}
+
+.suggestion-item{
+  background:rgba(255,255,255,0.1);
+  padding:6px 10px;
+  cursor:pointer;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+}
+.suggestion-item:hover{
+  background:rgba(124,58,237,0.6);
+}
+.suggestions{
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+</style>
+</head>
+<body>
+
+<!-- بک‌گراند Electro -->
+<div id="particles-js"></div>
+
+<!-- صفحه شروع با دکمه Create Account -->
+<div class="card" id="startCard">
+  <h1>black_light</h1>
+  <p>Click the button to create your account</p>
+  <button onclick="showSignUp()">Create Account</button>
+</div>
+
+<!-- صفحه ثبت نام -->
+<div class="card" id="signupPage" style="display:none;">
+  <h1>black_light</h1>
+  <p>Create your account to access servers</p>
+  <div class="suggestions">
+    <input type="email" id="email" placeholder="Email" oninput="showSuggestions(this.value)" autocomplete="off">
+    <div id="emailSuggestions"></div>
+  </div>
+  <input type="password" placeholder="Password">
+  <button onclick="openServers()">Create Account</button>
+  <button onclick="backToStart()">Back</button>
+</div>
+
+<!-- صفحه سرورها -->
+<div class="card" id="serversPage" style="display:none;">
+  <h1>Servers</h1>
+  <div class="server-list">
+    <div class="server"><span>Hub.TrexMine.Com</span><button onclick="copyIP('Hub.TrexMine.Com')">Copy</button></div>
+    <div class="server"><span>MC.GameUP.iR</span><button onclick="copyIP('MC.GameUP.iR')">Copy</button></div>
+    <div class="server"><span>Play.GunMax.Org</span><button onclick="copyIP('Play.GunMax.Org')">Copy</button></div>
+    <div class="server"><span>Asia.Noxel.Fun</span><button onclick="copyIP('Asia.Noxel.Fun')">Copy</button></div>
+    <div class="server"><span>XCraft.iR</span><button onclick="copyIP('XCraft.iR')">Copy</button></div>
+    <div class="server"><span>Play.NeoCraft.iR</span><button onclick="copyIP('Play.NeoCraft.iR')">Copy</button></div>
+    <div class="server"><span>Play.UCraft.iR</span><button onclick="copyIP('Play.UCraft.iR')">Copy</button></div>
+    <div class="server"><span>Play.LionCraft.iR</span><button onclick="copyIP('Play.LionCraft.iR')">Copy</button></div>
+    <div class="server"><span>play.lunamc.ir</span><button onclick="copyIP('play.lunamc.ir')">Copy</button></div>
+    <div class="server"><span>PLAY.MADGAMES.IR</span><button onclick="copyIP('PLAY.MADGAMES.IR')">Copy</button></div>
+  </div>
+  <button onclick="goBack()">Back</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+// بک‌گراند Electro
+particlesJS("particles-js", {
+  "particles": {
+    "number": { "value":80, "density": { "enable": true, "value_area": 800 }},
+    "color": { "value": "#0ff" },
+    "shape": { "type": "circle" },
+    "opacity": { "value": 0.5, "random": true },
+    "size": { "value": 4, "random": true },
+    "line_linked": { "enable": true, "distance": 150, "color": "#0ff", "opacity": 0.4, "width": 1 },
+    "move": { "enable": true, "speed": 3, "direction": "none", "random": false, "straight": false, "bounce": false }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": {
+      "onhover": { "enable": true, "mode": "repulse" },
+      "onclick": { "enable": true, "mode": "push" }
+    },
+    "modes": {
+      "repulse": { "distance": 100 },
+      "push": { "particles_nb": 4 }
+    }
+  },
+  "retina_detect": true
+});
+
+// ایمیل Autocomplete
+const emailList = ["example1@gmail.com","example2@yahoo.com","myemail@outlook.com","testuser@mail.com"];
+function showSuggestions(value){
+  const container = document.getElementById("emailSuggestions");
+  container.innerHTML = "";
+  if(value.length===0) return;
+  const filtered = emailList.filter(email=>email.toLowerCase().includes(value.toLowerCase()));
+  filtered.forEach(email=>{
+    const div=document.createElement("div");
+    div.className="suggestion-item";
+    div.textContent=email;
+    div.onclick=()=>{document.getElementById("email").value=email; container.innerHTML="";}
+    container.appendChild(div);
+  });
+}
+
+// دکمه‌ها
+function showSignUp(){
+  document.getElementById("startCard").style.display="none";
+  document.getElementById("signupPage").style.display="flex";
+}
+function backToStart(){
+  document.getElementById("signupPage").style.display="none";
+  document.getElementById("startCard").style.display="flex";
+}
+function openServers(){
+  document.getElementById("signupPage").style.display="none";
+  document.getElementById("serversPage").style.display="flex";
+}
+function goBack(){
+  document.getElementById("serversPage").style.display="none";
+  document.getElementById("signupPage").style.display="flex";
+}
+function copyIP(ip){
+  navigator.clipboard.writeText(ip);
+  alert(ip + " copied!");
+}
+</script>
+</body>
+</html>
